@@ -41,7 +41,7 @@ class HomeScreen extends ConsumerWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                // ── Form selector card ─────────────────────────────────────
+                // Form selector card
                 Card(
                   child: Padding(
                     padding: const EdgeInsets.all(20),
@@ -59,7 +59,7 @@ class HomeScreen extends ConsumerWidget {
 
                 const SizedBox(height: 20),
 
-                // ── Form render area (animated transition) ─────────────────
+                // Form render area (animated transition)
                 AnimatedSwitcher(
                   duration: const Duration(milliseconds: 350),
                   switchInCurve: Curves.easeOut,
@@ -88,7 +88,7 @@ class HomeScreen extends ConsumerWidget {
   }
 }
 
-// ── Form selector ──────────────────────────────────────────────────────────────
+// Form selector
 
 class _FormSelector extends ConsumerWidget {
   final List<String> formIds;
@@ -184,7 +184,7 @@ class _FormSelector extends ConsumerWidget {
   }
 }
 
-// ── Form render area ───────────────────────────────────────────────────────────
+// Form render area
 
 class _FormArea extends ConsumerWidget {
   const _FormArea({super.key});
@@ -217,7 +217,7 @@ class _FormArea extends ConsumerWidget {
   }
 }
 
-// ── Skeleton while form ID list is loading ─────────────────────────────────────
+// Skeleton while form ID list is loading
 
 class _SelectorSkeleton extends StatefulWidget {
   const _SelectorSkeleton();
@@ -283,7 +283,7 @@ class _SelectorSkeletonState extends State<_SelectorSkeleton>
   }
 }
 
-// ── Shared error view ──────────────────────────────────────────────────────────
+// Shared error view
 
 class _ErrorView extends StatelessWidget {
   final String message;

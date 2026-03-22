@@ -11,7 +11,7 @@ String? validate(dynamic value, List<ValidationRule> rules, FieldType type) {
 
 String? _check(dynamic value, ValidationRule rule, FieldType type) {
   switch (rule.type) {
-    // ── Presence ──────────────────────────────────────────────────────────────
+    //  Presence
     case 'required':
       if (type == FieldType.checkbox) {
         return (value == true) ? null : rule.message;
@@ -20,7 +20,7 @@ String? _check(dynamic value, ValidationRule rule, FieldType type) {
           (value is String && value.trim().isEmpty);
       return isEmpty ? rule.message : null;
 
-    // ── String length ─────────────────────────────────────────────────────────
+    // String length
     case 'minLength':
       final str = (value as String? ?? '').trim();
       final min = (rule.value as num).toInt();
@@ -31,7 +31,7 @@ String? _check(dynamic value, ValidationRule rule, FieldType type) {
       final max = (rule.value as num).toInt();
       return str.length > max ? rule.message : null;
 
-    // ── Number range ──────────────────────────────────────────────────────────
+    // Number range
     case 'min':
       final num? parsed = _parseNum(value);
       if (parsed == null) return null;
@@ -42,7 +42,7 @@ String? _check(dynamic value, ValidationRule rule, FieldType type) {
       if (parsed == null) return null;
       return parsed > (rule.value as num) ? rule.message : null;
 
-    // ── Patterns ──────────────────────────────────────────────────────────────
+    // Patterns
     case 'email':
       final str = (value as String? ?? '').trim();
       if (str.isEmpty) return null;

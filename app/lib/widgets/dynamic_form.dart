@@ -42,7 +42,7 @@ class _DynamicFormState extends ConsumerState<DynamicForm> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              // ── Header ──────────────────────────────────────────────────
+              // Header
               Container(
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
@@ -73,7 +73,7 @@ class _DynamicFormState extends ConsumerState<DynamicForm> {
               const Divider(),
               const SizedBox(height: 8),
 
-              // ── Field values ─────────────────────────────────────────────
+              // Field values
               ConstrainedBox(
                 constraints: const BoxConstraints(maxHeight: 320),
                 child: SingleChildScrollView(
@@ -148,7 +148,7 @@ class _DynamicFormState extends ConsumerState<DynamicForm> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          // ── Form title ─────────────────────────────────────────────────────
+          // Form title
           Row(
             children: [
               Container(
@@ -182,7 +182,7 @@ class _DynamicFormState extends ConsumerState<DynamicForm> {
           ),
           const SizedBox(height: 24),
 
-          // ── Fields ─────────────────────────────────────────────────────────
+          // Fields
           ...widget.form.fields.map(
             (field) => Padding(
               padding: const EdgeInsets.only(bottom: 20),
@@ -192,7 +192,7 @@ class _DynamicFormState extends ConsumerState<DynamicForm> {
 
           const SizedBox(height: 8),
 
-          // ── Submit button ──────────────────────────────────────────────────
+          // Submit button
           FilledButton.icon(
             onPressed: _submit,
             icon: const Icon(Icons.send_rounded),
