@@ -47,10 +47,11 @@ class HomeScreen extends ConsumerWidget {
                     padding: const EdgeInsets.all(20),
                     child: formIds.when(
                       loading: () => const _SelectorSkeleton(),
-                      error: (e, _) => _ErrorView(
-                        message: e.toString(),
-                        onRetry: () => ref.invalidate(formIdsProvider),
-                      ),
+                      error:
+                          (e, _) => _ErrorView(
+                            message: e.toString(),
+                            onRetry: () => ref.invalidate(formIdsProvider),
+                          ),
                       data: (ids) => _FormSelector(formIds: ids),
                     ),
                   ),
@@ -63,16 +64,17 @@ class HomeScreen extends ConsumerWidget {
                   duration: const Duration(milliseconds: 350),
                   switchInCurve: Curves.easeOut,
                   switchOutCurve: Curves.easeIn,
-                  transitionBuilder: (child, animation) => FadeTransition(
-                    opacity: animation,
-                    child: SlideTransition(
-                      position: Tween<Offset>(
-                        begin: const Offset(0, 0.04),
-                        end: Offset.zero,
-                      ).animate(animation),
-                      child: child,
-                    ),
-                  ),
+                  transitionBuilder:
+                      (child, animation) => FadeTransition(
+                        opacity: animation,
+                        child: SlideTransition(
+                          position: Tween<Offset>(
+                            begin: const Offset(0, 0.04),
+                            end: Offset.zero,
+                          ).animate(animation),
+                          child: child,
+                        ),
+                      ),
                   child: _FormArea(key: const ValueKey('form-area')),
                 ),
 
@@ -104,18 +106,14 @@ class _FormSelector extends ConsumerWidget {
       children: [
         Row(
           children: [
-            Icon(
-              Icons.list_alt_rounded,
-              size: 20,
-              color: colorScheme.primary,
-            ),
+            Icon(Icons.list_alt_rounded, size: 20, color: colorScheme.primary),
             const SizedBox(width: 8),
             Text(
               'Choose a form to preview',
               style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                    fontWeight: FontWeight.w600,
-                    color: colorScheme.onSurface,
-                  ),
+                fontWeight: FontWeight.w600,
+                color: colorScheme.onSurface,
+              ),
             ),
           ],
         ),
@@ -125,19 +123,20 @@ class _FormSelector extends ConsumerWidget {
           children: [
             Expanded(
               child: DropdownButtonFormField<String>(
-                initialValue: selectedId,
+                value: selectedId,
                 decoration: const InputDecoration(
                   labelText: 'Form name',
                   prefixIcon: Icon(Icons.description_rounded),
                 ),
-                items: formIds
-                    .map(
-                      (id) => DropdownMenuItem(
-                        value: id,
-                        child: Text(id, overflow: TextOverflow.ellipsis),
-                      ),
-                    )
-                    .toList(),
+                items:
+                    formIds
+                        .map(
+                          (id) => DropdownMenuItem(
+                            value: id,
+                            child: Text(id, overflow: TextOverflow.ellipsis),
+                          ),
+                        )
+                        .toList(),
                 onChanged: (value) {
                   ref.read(selectedFormIdProvider.notifier).state = value;
                 },
@@ -147,33 +146,35 @@ class _FormSelector extends ConsumerWidget {
             SizedBox(
               height: 56,
               child: FilledButton(
-                onPressed: (selectedId == null || isLoading)
-                    ? null
-                    : () {
-                        ref.read(formValuesProvider.notifier).reset();
-                        ref
-                            .read(loadedFormProvider.notifier)
-                            .load(selectedId);
-                      },
+                onPressed:
+                    (selectedId == null || isLoading)
+                        ? null
+                        : () {
+                          ref.read(formValuesProvider.notifier).reset();
+                          ref
+                              .read(loadedFormProvider.notifier)
+                              .load(selectedId);
+                        },
                 style: FilledButton.styleFrom(
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(12),
                   ),
                   padding: const EdgeInsets.symmetric(horizontal: 20),
                 ),
-                child: isLoading
-                    ? const SizedBox(
-                        width: 20,
-                        height: 20,
-                        child: CircularProgressIndicator(
-                          strokeWidth: 2.5,
-                          color: Colors.white,
+                child:
+                    isLoading
+                        ? const SizedBox(
+                          width: 20,
+                          height: 20,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2.5,
+                            color: Colors.white,
+                          ),
+                        )
+                        : const Text(
+                          'Get',
+                          style: TextStyle(fontWeight: FontWeight.w600),
                         ),
-                      )
-                    : const Text(
-                        'Get',
-                        style: TextStyle(fontWeight: FontWeight.w600),
-                      ),
               ),
             ),
           ],
@@ -196,12 +197,12 @@ class _FormArea extends ConsumerWidget {
       duration: const Duration(milliseconds: 300),
       child: formAsync.when(
         loading: () => const FormSkeleton(key: ValueKey('skeleton')),
-        error: (e, _) => _ErrorView(
-          key: const ValueKey('error'),
-          message: e.toString(),
-        ),
+        error:
+            (e, _) =>
+                _ErrorView(key: const ValueKey('error'), message: e.toString()),
         data: (form) {
-          if (form == null) return const SizedBox.shrink(key: ValueKey('empty'));
+          if (form == null)
+            return const SizedBox.shrink(key: ValueKey('empty'));
 
           return Card(
             key: ValueKey(form.id),
@@ -237,9 +238,10 @@ class _SelectorSkeletonState extends State<_SelectorSkeleton>
       vsync: this,
       duration: const Duration(milliseconds: 850),
     )..repeat(reverse: true);
-    _opacity = Tween<double>(begin: 0.35, end: 1.0).animate(
-      CurvedAnimation(parent: _ctrl, curve: Curves.easeInOut),
-    );
+    _opacity = Tween<double>(
+      begin: 0.35,
+      end: 1.0,
+    ).animate(CurvedAnimation(parent: _ctrl, curve: Curves.easeInOut));
   }
 
   @override
@@ -302,18 +304,17 @@ class _ErrorView extends StatelessWidget {
           const SizedBox(height: 12),
           Text(
             'Could not connect to the backend',
-            style: Theme.of(context)
-                .textTheme
-                .titleSmall
-                ?.copyWith(color: colorScheme.error),
+            style: Theme.of(
+              context,
+            ).textTheme.titleSmall?.copyWith(color: colorScheme.error),
           ),
           const SizedBox(height: 4),
           Text(
             message,
             textAlign: TextAlign.center,
             style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                  color: colorScheme.onSurfaceVariant,
-                ),
+              color: colorScheme.onSurfaceVariant,
+            ),
           ),
           if (onRetry != null) ...[
             const SizedBox(height: 16),

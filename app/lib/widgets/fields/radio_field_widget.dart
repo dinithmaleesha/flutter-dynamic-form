@@ -17,8 +17,8 @@ class RadioFieldWidget extends ConsumerWidget {
     return FormField<String>(
       autovalidateMode: AutovalidateMode.onUserInteraction,
       validator: (v) => validate(v, field.validations, field.type),
-      onSaved: (v) =>
-          ref.read(formValuesProvider.notifier).setValue(field.id, v),
+      onSaved:
+          (v) => ref.read(formValuesProvider.notifier).setValue(field.id, v),
       builder: (state) {
         final hasError = state.hasError;
 
@@ -50,40 +50,37 @@ class RadioFieldWidget extends ConsumerWidget {
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(12),
                 border: Border.all(
-                  color: hasError
-                      ? colorScheme.error
-                      : colorScheme.outlineVariant,
+                  color:
+                      hasError ? colorScheme.error : colorScheme.outlineVariant,
                   width: hasError ? 1.5 : 1,
                 ),
               ),
-              child: RadioGroup<String>(
-                groupValue: state.value,
-                onChanged: (v) => state.didChange(v),
-                child: Column(
-                  children: field.options
-                          ?.asMap()
-                          .entries
-                          .map(
-                            (entry) => Column(
-                              children: [
-                                RadioListTile<String>(
-                                  title: Text(entry.value),
-                                  value: entry.value,
-                                  dense: true,
-                                ),
-                                if (entry.key < (field.options!.length - 1))
-                                  Divider(
-                                    height: 1,
-                                    indent: 52,
-                                    color: colorScheme.outlineVariant
-                                        .withValues(alpha: 0.5),
-                                  ),
-                              ],
+              child: Column(
+                children:
+                    field.options?.asMap().entries.map((entry) {
+                      final list = <Widget>[
+                        RadioListTile<String>(
+                          title: Text(entry.value),
+                          value: entry.value,
+                          groupValue: state.value,
+                          onChanged: (v) => state.didChange(v),
+                          dense: true,
+                        ),
+                      ];
+                      if (entry.key < (field.options!.length - 1)) {
+                        list.add(
+                          Divider(
+                            height: 1,
+                            indent: 52,
+                            color: colorScheme.outlineVariant.withValues(
+                              alpha: 0.5,
                             ),
-                          )
-                          .toList() ??
-                      [],
-                ),
+                          ),
+                        );
+                      }
+                      return Column(children: list);
+                    }).toList() ??
+                    [],
               ),
             ),
 
