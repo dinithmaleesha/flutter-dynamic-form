@@ -1,0 +1,74 @@
+{
+  "id": "feedback",
+  "title": "Product Feedback",
+  "fields": [
+    {
+      "id": "name",
+      "label": "Your Name",
+      "type": "text",
+      "placeholder": "Optional",
+      "validations": [
+        { "type": "maxLength", "value": 60, "message": "Name is too long" }
+      ]
+    },
+    {
+      "id": "email",
+      "label": "Email (for follow-up)",
+      "type": "text",
+      "placeholder": "optional@example.com",
+      "validations": [
+        { "type": "email", "message": "Please enter a valid email address" }
+      ]
+    },
+    {
+      "id": "rating",
+      "label": "Overall Rating",
+      "type": "radio",
+      "options": ["1 - Poor", "2 - Fair", "3 - Good", "4 - Very Good", "5 - Excellent"],
+      "validations": [
+        { "type": "required", "message": "Please rate your experience" }
+      ]
+    },
+    {
+      "id": "category",
+      "label": "Feedback Category",
+      "type": "dropdown",
+      "options": [
+        "User Interface",
+        "Performance",
+        "Features",
+        "Documentation",
+        "Customer Support",
+        "Other"
+      ],
+      "validations": [
+        { "type": "required", "message": "Please select a category" }
+      ]
+    },
+    {
+      "id": "feedbackText",
+      "label": "Your Feedback",
+      "type": "text",
+      "placeholder": "Tell us what you think...",
+      "validations": [
+        { "type": "required", "message": "Please provide your feedback" },
+        { "type": "minLength", "value": 10, "message": "Feedback must be at least 10 characters" },
+        { "type": "maxLength", "value": 500, "message": "Feedback must be 500 characters or fewer" }
+      ]
+    },
+    {
+      "id": "submissionDate",
+      "label": "Date of Experience",
+      "type": "date",
+      "validations": [
+        { "type": "required", "message": "Please select the date of your experience" }
+      ]
+    },
+    {
+      "id": "contactConsent",
+      "label": "You may contact me about this feedback",
+      "type": "checkbox",
+      "validations": []
+    }
+  ]
+}

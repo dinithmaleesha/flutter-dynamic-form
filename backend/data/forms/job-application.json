@@ -1,0 +1,86 @@
+{
+  "id": "job-application",
+  "title": "Job Application",
+  "fields": [
+    {
+      "id": "firstName",
+      "label": "First Name",
+      "type": "text",
+      "placeholder": "Jane",
+      "validations": [
+        { "type": "required", "message": "First name is required" },
+        { "type": "maxLength", "value": 40, "message": "First name is too long" }
+      ]
+    },
+    {
+      "id": "lastName",
+      "label": "Last Name",
+      "type": "text",
+      "placeholder": "Doe",
+      "validations": [
+        { "type": "required", "message": "Last name is required" },
+        { "type": "maxLength", "value": 40, "message": "Last name is too long" }
+      ]
+    },
+    {
+      "id": "email",
+      "label": "Professional Email",
+      "type": "text",
+      "placeholder": "jane.doe@company.com",
+      "validations": [
+        { "type": "required", "message": "Email is required" },
+        { "type": "email", "message": "Please enter a valid email address" }
+      ]
+    },
+    {
+      "id": "yearsOfExperience",
+      "label": "Years of Experience",
+      "type": "number",
+      "placeholder": "3",
+      "validations": [
+        { "type": "required", "message": "Years of experience is required" },
+        { "type": "min", "value": 0, "message": "Value cannot be negative" },
+        { "type": "max", "value": 50, "message": "Please enter a realistic value" }
+      ]
+    },
+    {
+      "id": "position",
+      "label": "Position Applied For",
+      "type": "dropdown",
+      "options": [
+        "Frontend Developer",
+        "Backend Developer",
+        "Full Stack Developer",
+        "Mobile Developer",
+        "DevOps Engineer",
+        "Product Manager"
+      ],
+      "validations": [
+        { "type": "required", "message": "Please select a position" }
+      ]
+    },
+    {
+      "id": "employmentType",
+      "label": "Employment Type",
+      "type": "radio",
+      "options": ["Full-time", "Part-time", "Contract", "Internship"],
+      "validations": [
+        { "type": "required", "message": "Please select an employment type" }
+      ]
+    },
+    {
+      "id": "startDate",
+      "label": "Available Start Date",
+      "type": "date",
+      "validations": [
+        { "type": "required", "message": "Please select your available start date" }
+      ]
+    },
+    {
+      "id": "remoteOk",
+      "label": "I am open to remote work",
+      "type": "checkbox",
+      "validations": []
+    }
+  ]
+}

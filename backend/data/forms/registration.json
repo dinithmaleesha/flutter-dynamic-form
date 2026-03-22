@@ -1,0 +1,72 @@
+{
+  "id": "registration",
+  "title": "User Registration",
+  "fields": [
+    {
+      "id": "fullName",
+      "label": "Full Name",
+      "type": "text",
+      "placeholder": "John Doe",
+      "validations": [
+        { "type": "required", "message": "Full name is required" },
+        { "type": "minLength", "value": 3, "message": "Name must be at least 3 characters" },
+        { "type": "maxLength", "value": 60, "message": "Name must be 60 characters or fewer" }
+      ]
+    },
+    {
+      "id": "email",
+      "label": "Email Address",
+      "type": "text",
+      "placeholder": "john@example.com",
+      "validations": [
+        { "type": "required", "message": "Email is required" },
+        { "type": "email", "message": "Please enter a valid email address" }
+      ]
+    },
+    {
+      "id": "age",
+      "label": "Age",
+      "type": "number",
+      "placeholder": "25",
+      "validations": [
+        { "type": "required", "message": "Age is required" },
+        { "type": "min", "value": 18, "message": "You must be at least 18 years old" },
+        { "type": "max", "value": 120, "message": "Please enter a valid age" }
+      ]
+    },
+    {
+      "id": "gender",
+      "label": "Gender",
+      "type": "radio",
+      "options": ["Male", "Female", "Non-binary", "Prefer not to say"],
+      "validations": [
+        { "type": "required", "message": "Please select a gender" }
+      ]
+    },
+    {
+      "id": "country",
+      "label": "Country",
+      "type": "dropdown",
+      "options": ["United States", "United Kingdom", "India", "Germany", "France", "Other"],
+      "validations": [
+        { "type": "required", "message": "Please select your country" }
+      ]
+    },
+    {
+      "id": "birthDate",
+      "label": "Date of Birth",
+      "type": "date",
+      "validations": [
+        { "type": "required", "message": "Date of birth is required" }
+      ]
+    },
+    {
+      "id": "terms",
+      "label": "I agree to the Terms and Conditions",
+      "type": "checkbox",
+      "validations": [
+        { "type": "required", "message": "You must accept the Terms and Conditions to continue" }
+      ]
+    }
+  ]
+}
